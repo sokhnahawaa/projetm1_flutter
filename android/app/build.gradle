@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android' // nécessaire pour Flutter plugins
+    id 'dev.flutter.flutter-gradle-plugin'
+}
+
+android {
+    namespace 'com.example.my_todo_app'
+    compileSdk 36       // SDK recommandé par les plugins
+    buildToolsVersion "36.0.0"
+    ndkVersion "27.0.12077973"
+
+    defaultConfig {
+        applicationId "com.example.my_todo_app"
+        minSdkVersion flutter.minSdkVersion
+        //noinspection EditedTargetSdkVersion
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
